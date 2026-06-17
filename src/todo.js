@@ -11,7 +11,7 @@ class Todo{
 function startup(){
     const workSpace = document.createElement("div");
     workSpace.className = "workspace";
-
+    
     const defaultProject = document.createElement("div");
     const addTDButton = document.createElement('button');
     addTDButton.textContent = 'Add Todo';
@@ -21,6 +21,7 @@ function startup(){
     defaultProject.append(addTDButton);
     workSpace.append(defaultProject);
     document.body.appendChild(workSpace);
+    
 }
 
 
