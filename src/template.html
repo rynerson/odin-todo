@@ -6,6 +6,31 @@
     <title>To Do</title>
 </head>
 <body>
+    <dialog>
+        <form class = "form">
+            <div class = "forminfo">
+                <label for="title">Title:</label>
+                <input type="text" id="title" required>
+                <label for="description">Description</label>
+                <input type="text" id="description" required>
+                <label for="dueDate">Due Date:</label>
+                <input type = "date" id="dueDate" required>
+                <input type = "radio" id = "low" name="priority" value="low">
+                <label for = "low">Low</label>
+                <input type = "radio" id = "medium" name ="priority" value = "medium">
+                <label for = "medium">Medium</label>
+                <input type ="radio" id = "high" name = "priority" value = "high">
+                <label for = "high">High</label>
+
+            </div>
+            
+            <div>
+            <button id="submit" type="submit">Submit</button>
+            </div>
+        </form>
+        
+    </dialog>
+    
   
 </body>
 </html>

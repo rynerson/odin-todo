@@ -14,16 +14,21 @@ function startup(){
     
     const defaultProject = document.createElement("div");
     const addTDButton = document.createElement('button');
+    const modal = document.querySelector("dialog");
     addTDButton.textContent = 'Add Todo';
     addTDButton.addEventListener('click',()=>{
+        modal.showModal();
 
     });
+    
     defaultProject.append(addTDButton);
     workSpace.append(defaultProject);
     document.body.appendChild(workSpace);
     
 }
 
+document.addEventListener("DOMContentLoaded", () => {
+    startup();
+});
 
-startup();
 
