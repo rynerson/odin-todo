@@ -1,4 +1,6 @@
 export const greeting = "Hello, Odinite!";
+const myTodoArr = [];
+//class for creating todos for the list
 class Todo{
     constructor(title,description,dueDate,priority,notes){
         this.title = title;
@@ -9,22 +11,61 @@ class Todo{
     }
 }
 function startup(){
-    const workSpace = document.createElement("div");
-    workSpace.className = "workspace";
     
-    const defaultProject = document.createElement("div");
+    const container = document.getElementById("container");
+    const defaultProject = document.getElementById("defaultProject");
     const addTDButton = document.createElement('button');
     const modal = document.querySelector("dialog");
+
     addTDButton.textContent = 'Add Todo';
     addTDButton.addEventListener('click',()=>{
         modal.showModal();
 
     });
+    const closeButton = document.querySelector("dialog button");
+    // "Close" button closes the dialog
+    closeButton.addEventListener("click", () => {
+        modal.close();
+    });
+
+    const form = document.querySelector("form");
+    form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            // Get form data
+            const title = document.getElementById('title').value;
+            const description = document.getElementById('description').value;
+            const dueDate = document.getElementById('dueDate').value;
+            const selectedRadio = document.querySelector('input[name="priority"]:checked');
+            if(selectedRadio){
+              const readValue = selectedRadio.value;
+              console.log("Selected option (JavaScript):", readValue);
+              
+            }
+        
+            
+        });
+
+    
     
     defaultProject.append(addTDButton);
-    workSpace.append(defaultProject);
-    document.body.appendChild(workSpace);
+    container.append(defaultProject);
     
+    
+}
+function addTodoToProject(title, description,dueDate,priority){
+    const myTodo = new Todo(title,descrption,dueDate,priority);
+    myTodoArr.push(myTodo);
+
+}
+function displayTodo(todo){
+    const defaultProject = document.getElementById("defaultProject");
+    const item = document.createElement("div");
+    const title = todo.title;
+    const date = todo.dueDate;
+    
+
+
 }
 
 document.addEventListener("DOMContentLoaded", () => {
