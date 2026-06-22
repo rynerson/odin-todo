@@ -3,7 +3,7 @@ body{
     display: flex;
     flex-direction:column;
 }
-div{
+#defaultProject{
     
     background-color:rgb(47, 49, 163);
     padding:2rem;
@@ -21,6 +21,24 @@ button{
 
 }
 .form{
+    display:grid;
+    grid-template-columns: auto auto;
+    gap:2rem;
+    
+
+}
+dialog{
+    border:none;
+    border-radius:8px;
+    padding:2rem;
+    background-color:rgb(36, 104, 136);
+    box-shadow: 0 18px 20px rgba(0, 0, 0, 0.15);
+}
+.todo_item{
+    background-color: white;
+    margin:2rem;
+    border-radius:10px;
     display:flex;
-    flex-direction: column;
+    padding:2rem;
+    gap:50px;
 }

@@ -40,6 +40,7 @@ function startup(){
             if(selectedRadio){
               const readValue = selectedRadio.value;
               console.log("Selected option (JavaScript):", readValue);
+              addTodoToProject(title,description,dueDate,readValue);
               
             }
         
@@ -54,16 +55,27 @@ function startup(){
     
 }
 function addTodoToProject(title, description,dueDate,priority){
-    const myTodo = new Todo(title,descrption,dueDate,priority);
+    const myTodo = new Todo(title,description,dueDate,priority);
     myTodoArr.push(myTodo);
+    displayTodo(myTodo);
 
 }
 function displayTodo(todo){
+
     const defaultProject = document.getElementById("defaultProject");
     const item = document.createElement("div");
+    item.classList.add("todo_item");
     const title = todo.title;
     const date = todo.dueDate;
-    
+
+    const title_p = document.createElement("p");
+    title_p.textContent = title;
+    const dueDate_p = document.createElement("p");
+    dueDate_p.textContent = date;
+
+    item.append(title_p,dueDate_p);
+    defaultProject.appendChild(item);
+
 
 
 }
