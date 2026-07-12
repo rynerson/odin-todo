@@ -8,6 +8,7 @@ class Todo{
         this.dueDate = dueDate;
         this.priority = priority;
         this.notes = notes;
+        this.todoID = self.crypto.randomUUID();
     }
 }
 function startup(){
@@ -65,6 +66,9 @@ function displayTodo(todo){
     const defaultProject = document.getElementById("defaultProject");
     const item = document.createElement("div");
     item.classList.add("todo_item");
+
+    item.dataset.id = todo.todoID;
+    
     const title = todo.title;
     const date = todo.dueDate;
 
