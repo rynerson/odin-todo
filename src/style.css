@@ -42,3 +42,9 @@ dialog{
     padding:2rem;
     gap:50px;
 }
+.deleteBtn{
+    color:white;
+    background-color:red;
+    margin-left: auto;
+
+}

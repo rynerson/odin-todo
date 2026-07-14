@@ -68,7 +68,7 @@ function displayTodo(todo){
     item.classList.add("todo_item");
 
     item.dataset.id = todo.todoID;
-    
+
     const title = todo.title;
     const date = todo.dueDate;
 
@@ -76,13 +76,43 @@ function displayTodo(todo){
     title_p.textContent = title;
     const dueDate_p = document.createElement("p");
     dueDate_p.textContent = date;
+    const deleteTodo = document.createElement("button");
+    deleteTodo.textContent = "Delete";
+    deleteTodo.classList.add("deleteBtn");
+    deleteTodo.addEventListener("click",(event)=>{
+        deleteItem(todo.todoID);
 
-    item.append(title_p,dueDate_p);
+    });
+
+
+    item.append(title_p,dueDate_p, deleteTodo);
     defaultProject.appendChild(item);
+    item.addEventListener("click",(event)=>{
+        displayMoreInfo(todo.todoID);
+
+    });
+    
 
 
 
 }
+function deleteItem(myID){
+    //remove item from the array
+    const index = myTodoArr.findIndex(todo=>todo.todoID === myID);
+    if (index !== -1) {
+          myTodoArr.splice(index, 1);
+        }
+    //remove item from the DOM
+    const project = document.getElementById("defaultProject");
+    const todoToRemove = project.querySelector(`[data-id="${myID}"]`);
+      if (todoToRemove) {
+        todoToRemove.remove();
+      }
+}
+function displayMoreInfo(myID){
+    //const search = myTodoArr.find(t=>t.id ===id);
+
+};
 
 document.addEventListener("DOMContentLoaded", () => {
     startup();
