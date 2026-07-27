@@ -1,5 +1,6 @@
-export const greeting = "Hello, Odinite!";
+
 const myTodoArr = [];
+let currentID = null;
 
 //class for creating todos for the list
 class Todo{
@@ -18,14 +19,13 @@ function startup(){
     
     
 }
-function buildModal(id = null){
-    const container = document.getElementById("container");
-    const defaultProject = document.getElementById("defaultProject");
-    const addTDButton = document.createElement('button');
+function buildModal(){
+    
+    const btn = document.querySelector("#addTD");
     const modal = document.querySelector("dialog");
-
-    addTDButton.textContent = 'Add Todo';
-    addTDButton.addEventListener('click',()=>{
+    
+    btn.addEventListener('click',()=>{
+        submitBehavior();
         modal.showModal();
         
 
@@ -35,20 +35,9 @@ function buildModal(id = null){
     closeButton.addEventListener("click", () => {
         modal.close();
     });
-    if(id !==null){
-    submitBehavior(id);
+    
     }
-    else{
-        submitBehavior();
-    }
-    
-    
-    
-    defaultProject.append(addTDButton);
-    container.append(defaultProject);
-
-}
-function submitBehavior(id=null){
+function submitBehavior(){
     
     
     
@@ -65,14 +54,16 @@ function submitBehavior(id=null){
               const readValue = selectedRadio.value;
               console.log("Selected option (JavaScript):", readValue);
               //check whether or not the id is present to determine if we are editing or creating
-              if(id == null){
+              if(currentID == null){
               addTodoToProject(title,description,dueDate,readValue);
               }
-              else if(id !== true){
-                editTodo(title, description, dueDate, readValue, id);
+              else{
+                editTodo(title, description, dueDate, readValue, currentID);
               }
               
             }
+            currentID = null;
+            document.querySelector("dialog").close();
 
     });
 
@@ -80,17 +71,27 @@ function submitBehavior(id=null){
     
 }
 
-function editTodo(title, description, dueDate, readValue, myID){
+function editTodo(title, description, dueDate, priority, myID){
     //edit the array
-    const todo = todo.find(todo=>todo.id === myID);
+    const todo = myTodoArr.find(todo => todo.todoID === myID);
+
     if(todo){
         todo.title = title;
+        todo.description = description;
         todo.dueDate = dueDate;
-        todo.readValue = readValue;
-        todo.myID = myID;
+        todo.priority = priority;
     }
     //edit the dom item
-    
+    const project = document.getElementById("defaultProject");
+    const todoToChange = project.querySelector(`[data-id="${myID}"]`);
+      if (todoToChange) {
+        const paragraphs = todoToChange.querySelectorAll("p");
+        paragraphs[0].textContent = title;
+        paragraphs[1].textContent = dueDate;
+
+      }
+
+
 
 
 }
@@ -120,6 +121,7 @@ function displayTodo(todo){
     deleteTodo.textContent = "Delete";
     deleteTodo.classList.add("deleteBtn");
     deleteTodo.addEventListener("click",(event)=>{
+        event.stopPropagation();
         deleteItem(todo.todoID);
 
     });
@@ -128,7 +130,8 @@ function displayTodo(todo){
     item.append(title_p,dueDate_p, deleteTodo);
     defaultProject.appendChild(item);
     item.addEventListener("click",(event)=>{
-        buildModal(todo.todoID);
+        currentID = todo.todoID;
+        document.querySelector("dialog").showModal();
         
 
     });

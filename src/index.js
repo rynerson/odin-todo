@@ -1,5 +1,5 @@
 // index.js
-import { greeting } from "./todo.js";
-import "./style.css";
 
-console.log(greeting);
+import "./style.css";
+import "./todo.js";
+
